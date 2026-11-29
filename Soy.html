@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soy</title>
+<style>
+:root{--bg:#f6f4ef;--fg:#1d2330;--card:#fff;--mut:#6b7280;--ok:#1f9d6b;--bad:#d4553f;--ac:#3b6fe0;--bd:#e5e1d8;--am:#e0a526;--vi:#8a5ad6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--fg:#eef1f6;--card:#1a202c;--mut:#9aa3b2;--bd:#2a3342;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141c;--fg:#eef1f6;--card:#1a202c;--mut:#9aa3b2;--bd:#2a3342;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+main{max-width:520px;margin:0 auto;padding:14px}
+h1{margin:0;font-size:30px;letter-spacing:-1px}
+h2{font-size:18px;margin:6px 0 10px}
+.top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.mut{color:var(--mut);font-size:13px}
+section{display:none}section.on{display:block}
+.box{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:14px;margin-bottom:12px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}
+.nav b{text-transform:capitalize;text-align:center;flex:1}
+button{font:inherit;color:inherit;cursor:pointer}
+.ib{width:48px;height:48px;border-radius:14px;border:1px solid var(--bd);background:var(--card);font-size:22px}
+.score{display:flex;align-items:center;gap:14px}
+.big{font-size:54px;font-weight:800;line-height:1}
+.pips{display:flex;gap:6px;margin-top:6px}.pips i{width:30px;height:10px;border-radius:5px;background:var(--bd)}.pips i.f{background:var(--ok)}
+.card{display:flex;align-items:center;gap:12px;width:100%;min-height:96px;text-align:left;background:var(--card);border:2px solid var(--bd);border-radius:20px;padding:10px;margin-bottom:10px}
+.card.on{border-color:var(--ok)}.card.off{border-color:var(--bad)}
+.ic{width:76px;height:76px;flex:none}.ic svg{width:100%;height:100%}
+.card div.t{flex:1}.card small{display:block;color:var(--mut)}
+.sw{padding:10px 14px;border-radius:14px;font-weight:700;color:#fff;background:var(--bad);min-width:74px;text-align:center}
+.card.on .sw{background:var(--ok)}
+.btn{display:block;width:100%;min-height:52px;border-radius:16px;border:0;background:var(--ac);color:#fff;font-weight:700;margin-top:8px}
+.btn.g{background:var(--card);color:var(--fg);border:1px solid var(--bd)}
+.banner{padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--vi) 18%,transparent);margin-bottom:10px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.grid .h{text-align:center;font-size:12px;color:var(--mut)}
+.d{aspect-ratio:1;border-radius:12px;border:2px solid transparent;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;padding:0}
+.d small{font-size:10px;opacity:.85}
+.d.p{background:var(--ok);color:#fff}.d.m{background:var(--am);color:#fff}.d.f{background:var(--bad);color:#fff}.d.x{background:var(--ac);color:#fff}.d.b{background:var(--vi);color:#fff}
+.d.t{border-color:var(--fg)}.d.s{outline:3px solid var(--ac);outline-offset:1px}
+.leg{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--mut);margin-top:10px}.leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px}
+.bar{height:12px;border-radius:6px;background:var(--bd);overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--ok)}
+label{display:block;margin-bottom:12px;font-size:14px}
+input,textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:12px;margin-top:4px}
+textarea{min-height:70px}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.tabs button{flex:1;border:0;background:none;padding:8px 2px;font-size:12px;color:var(--mut);border-radius:12px}
+.tabs button span{display:block;font-size:22px}.tabs button.on{color:var(--ac);font-weight:700}
+#toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:14px;font-size:14px;opacity:0;pointer-events:none;transition:.2s;max-width:90%;text-align:center}
+#toast.on{opacity:1}
+.rw{border-color:var(--am);border-width:2px}
+</style></head><body>
+<main>
+<div class="top"><h1>Soy</h1><div class="mut" id="sub"></div></div>
+<section id="t0"></section><section id="t1"></section><section id="t2"></section><section id="t3"></section>
+</main>
+<nav class="tabs">
+<button data-t="0"><span>✅</span>Hoy</button><button data-t="1"><span>📅</span>Calendario</button><button data-t="2"><span>🏆</span>Premio</button><button data-t="3"><span>⚙️</span>Ajustes</button>
+</nav>
+<div id="toast"></div>
+<script>
+const K='soy.v1';let S=null;
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+S=S||{};S.cfg=Object.assign({h:8,c:120,m:10,plan:'Mi plan de ejercicio',mq:5,aq:15},S.cfg);S.d=S.d||{};S.x=S.x||{};S.r=S.r||{};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=k=>{const a=k.split('-');return new Date(+a[0],+a[1]-1,+a[2])};
+const today=key(new Date());let sel=today,tab=0,view=new Date();view.setDate(1);
+const MES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+/* ---------- Ilustraciones ---------- */
+const SK='#f8e0d0';
+const faceOk='<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="38" fill="#f3cfae"/><path d="M13 48Q16 14 50 14t37 34Q76 32 50 32T13 48z" fill="#4a2e1a"/><ellipse cx="35" cy="54" rx="10" ry="8" fill="#fff"/><ellipse cx="65" cy="54" rx="10" ry="8" fill="#fff"/><circle cx="35" cy="54" r="6" fill="#8b4a1c"/><circle cx="65" cy="54" r="6" fill="#8b4a1c"/><circle cx="35" cy="54" r="2.6" fill="#2b1608"/><circle cx="65" cy="54" r="2.6" fill="#2b1608"/><circle cx="32.5" cy="51.5" r="2.2" fill="#fff"/><circle cx="62.5" cy="51.5" r="2.2" fill="#fff"/><path d="M92 20l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM8 28l1.5 3.5 3.5 1.5-3.5 1.5L8 38l-1.5-3.5L3 33l3.5-1.5z" fill="#f5c542"/><path d="M38 74q12 11 24 0" stroke="#a5453a" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>';
+const faceBad='<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="38" fill="#d9bca4"/><path d="M13 48Q16 14 50 14t37 34Q76 32 50 32T13 48z" fill="#4a2e1a"/><ellipse cx="35" cy="62" rx="13" ry="7" fill="#3f2a5a" opacity=".9"/><ellipse cx="65" cy="62" rx="13" ry="7" fill="#3f2a5a" opacity=".9"/><ellipse cx="35" cy="55" rx="9" ry="6" fill="#f1ece6"/><ellipse cx="65" cy="55" rx="9" ry="6" fill="#f1ece6"/><circle cx="35" cy="57" r="4" fill="#6b4a32"/><circle cx="65" cy="57" r="4" fill="#6b4a32"/><path d="M24 52q11-5 22 0M54 52q11-5 22 0" stroke="#4a2e1a" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M40 80q10-6 20 0" stroke="#8a4a40" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>';
+const strong='<svg viewBox="0 0 100 100"><circle cx="50" cy="20" r="12" fill="'+SK+'"/><path d="M37 19Q38 6 50 6t13 13Q58 12 50 13T37 19z" fill="#111"/><path d="M22 40Q50 30 78 40L72 70H28z" fill="#2b6cb0"/><path d="M26 42L9 52 13 30M74 42l17 10-4-22" stroke="'+SK+'" stroke-width="10" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="11" cy="42" r="7" fill="'+SK+'"/><circle cx="89" cy="42" r="7" fill="'+SK+'"/><rect x="31" y="68" width="16" height="26" rx="5" fill="#1a365d"/><rect x="53" y="68" width="16" height="26" rx="5" fill="#1a365d"/><circle cx="46" cy="19" r="1.6" fill="#111"/><circle cx="54" cy="19" r="1.6" fill="#111"/><path d="M45 25q5 4 10 0" stroke="#a5453a" stroke-width="2" fill="none"/></svg>';
+const fat='<svg viewBox="0 0 100 100"><circle cx="50" cy="20" r="14" fill="'+SK+'"/><path d="M42 11q8-5 16 0" stroke="#fff" stroke-width="2.5" fill="none" opacity=".7"/><ellipse cx="50" cy="62" rx="33" ry="29" fill="#c05621"/><circle cx="17" cy="56" r="9" fill="'+SK+'"/><circle cx="83" cy="56" r="9" fill="'+SK+'"/><ellipse cx="38" cy="92" rx="12" ry="6" fill="#4a3728"/><ellipse cx="62" cy="92" rx="12" ry="6" fill="#4a3728"/><circle cx="44" cy="19" r="1.8" fill="#111"/><circle cx="56" cy="19" r="1.8" fill="#111"/><path d="M44 28q6-4 12 0" stroke="#a5453a" stroke-width="2.2" fill="none"/><circle cx="50" cy="70" r="2.5" fill="#8c3d12"/></svg>';
+const dove='<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="18" fill="#8ec9f5"/><ellipse cx="22" cy="78" rx="16" ry="7" fill="#fff" opacity=".85"/><ellipse cx="78" cy="22" rx="14" ry="6" fill="#fff" opacity=".8"/><g transform="rotate(-14 50 52)"><path d="M18 50Q34 36 62 50Q44 62 18 50z" fill="#fff" stroke="#c3d3e3"/><path d="M44 46Q40 14 70 8Q66 34 56 48z" fill="#fff" stroke="#c3d3e3"/><circle cx="68" cy="46" r="8" fill="#fff" stroke="#c3d3e3"/><path d="M75 45l9 3-9 3z" fill="#f59e0b"/><circle cx="70" cy="44" r="1.6" fill="#111"/></g></svg>';
+const cage='<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="18" fill="#a9b4c4"/><g transform="translate(0 6)"><path d="M30 66Q42 56 60 66Q48 74 30 66z" fill="#fff" stroke="#9aa6b8"/><circle cx="62" cy="58" r="6" fill="#fff" stroke="#9aa6b8"/><path d="M67 57l6 2-6 2z" fill="#f59e0b"/><circle cx="63" cy="56" r="1.3" fill="#111"/></g><path d="M18 84V40Q18 12 50 12t32 28v44" fill="none" stroke="#3b4556" stroke-width="3"/><path d="M34 84V16M50 84V12M66 84V16M18 40h64" stroke="#3b4556" stroke-width="3"/><rect x="12" y="82" width="76" height="8" rx="3" fill="#3b4556"/><circle cx="50" cy="9" r="3" fill="#3b4556"/></svg>';
+const P=[
+{k:'s',n:'Sueño',r:()=>'Más de '+S.cfg.h+' h de sueño',g:faceOk,b:faceBad},
+{k:'e',n:'Ejercicio',r:()=>S.cfg.plan+' cumplido',g:strong,b:fat},
+{k:'a',n:'Alimentación',r:()=>'Menos de '+S.cfg.c+' g de carbohidratos',g:strong,b:fat},
+{k:'l',n:'Libertad',r:()=>S.cfg.m+' min o más sin hacer nada',g:dove,b:cage}];
+const score=v=>v?P.reduce((a,p)=>a+(v[p.k]?1:0),0):0;
+/* ---------- Lógica de rachas ---------- */
+function calc(){
+ const st={};let clean=0,cyc=0,bonus=0,tot=0,n=0;const rewards=[];
+ const ks=Object.keys(S.d).concat(Object.keys(S.x)).sort();
+ if(ks.length){const end=new Date();end.setDate(end.getDate()+3);
+ for(let d=parse(ks[0]);d<=end;d.setDate(d.getDate()+1)){
+  const k=key(d),fut=k>today,v=S.d[k];
+  if(S.x[k]){st[k]='x';continue}
+  if(bonus>0){st[k]='b';bonus--;continue}
+  if(fut)continue;
+  if(!v){if(k<today){st[k]='f';clean=0;cyc=0}continue}
+  const sc=score(v);tot+=sc;n++;
+  if(sc==4){st[k]='p';clean++;cyc++;
+   if(cyc==5){bonus=2;cyc=0}
+   if(clean==30){rewards.push(k);clean=0}}
+  else{st[k]=sc?'m':'f';clean=0;cyc=0}
+ }}
+ return{st,clean,cyc,rewards,avg:n?tot/n:0,n};
+}
+/* ---------- Acciones ---------- */
+function toast(t){const e=document.getElementById('toast');e.textContent=t;e.className='on';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',2400)}
+function tg(p){const v=S.d[sel]||(S.d[sel]={s:0,e:0,a:0,l:0});v[p]=v[p]?0:1;save();render()}
+function mk(){if(!S.d[sel]){S.d[sel]={s:0,e:0,a:0,l:0};save();render()}}
+function go(n){const d=parse(sel);d.setDate(d.getDate()+n);if(key(d)>today)return;sel=key(d);render()}
+function tx(){
+ if(S.x[sel]){delete S.x[sel]}else{
+  const m=sel.slice(0,7),y=sel.slice(0,4),ks=Object.keys(S.x);
+  if(ks.filter(k=>k.slice(0,7)==m).length>=S.cfg.mq)return toast('Sin cupo mensual disponible');
+  if(ks.filter(k=>k.slice(0,4)==y).length>=S.cfg.aq)return toast('Sin cupo anual disponible');
+  S.x[sel]=1}
+ save();render()}
+function cm(n){view.setMonth(view.getMonth()+n);render()}
+function pick(k){sel=k;render()}
+function cfg(k,v,num){S.cfg[k]=num?Math.max(0,+v||0):v;save();document.getElementById('sub').textContent=sub()}
+function note(k,v){S.r[k]=v;save()}
+function setTab(n){tab=n;render();scrollTo(0,0)}
+const sub=()=>{const c=calc();return 'Racha: '+c.clean+'/30 · Prom. '+c.avg.toFixed(1)+'/4'};
+const lab=k=>parse(k).toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});
+/* ---------- Vistas ---------- */
+function vHoy(c){
+ const v=S.d[sel],sc=score(v),stt=c.st[sel];
+ let h='<div class="nav"><button class="ib" onclick="go(-1)">‹</button><b>'+(sel==today?'Hoy · ':'')+lab(sel)+'</b><button class="ib" onclick="go(1)" '+(sel>=today?'disabled style="opacity:.3"':'')+'>›</button></div>';
+ if(stt=='x')h+='<div class="banner">🔵 Día no contabilizado: no afecta promedios ni racha.</div>';
+ if(stt=='b')h+='<div class="banner">🕊️ Día libre ganado por tu racha de 5: libertad pura, sin penalización ni gasto de cupo.</div>';
+ h+='<div class="box score"><div class="big">'+sc+'<span class="mut" style="font-size:24px">/4</span></div><div><b>Puntaje del día</b><div class="pips">'+[0,1,2,3].map(i=>'<i class="'+(i<sc?'f':'')+'"></i>').join('')+'</div></div></div>';
+ P.forEach(p=>{const on=v&&v[p.k];h+='<button class="card '+(on?'on':'off')+'" onclick="tg(\''+p.k+'\')"><div class="ic">'+(on?p.g:p.b)+'</div><div class="t"><b>'+p.n+'</b><small>'+p.r()+'</small></div><span class="sw">'+(on?'Bueno':'Malo')+'</span></button>'});
+ if(!v)h+='<button class="btn g" onclick="mk()">Confirmar día con 0 puntos</button>';
+ else if(sc==4)h+='<div class="banner" style="background:color-mix(in srgb,var(--ok) 20%,transparent)">✨ Día perfecto. Racha de 5: '+c.cyc+'/5 · hacia el premio: '+c.clean+'/30</div>';
+ return h}
+function vCal(c){
+ const y=view.getFullYear(),m=view.getMonth(),off=(new Date(y,m,1).getDay()+6)%7,nd=new Date(y,m+1,0).getDate();
+ const ms=y+'-'+pad(m+1),xs=Object.keys(S.x),qm=xs.filter(k=>k.slice(0,7)==ms).length,qy=xs.filter(k=>k.slice(0,4)==String(y)).length;
+ let h='<div class="box"><div class="nav"><button class="ib" onclick="cm(-1)">‹</button><b>'+MES[m]+' '+y+'</b><button class="ib" onclick="cm(1)">›</button></div><div class="grid">';
+ ['L','M','X','J','V','S','D'].forEach(x=>h+='<div class="h">'+x+'</div>');
+ for(let i=0;i<off;i++)h+='<div></div>';
+ for(let d=1;d<=nd;d++){const k=ms+'-'+pad(d),s=c.st[k]||'',v=S.d[k];
+  h+='<button class="d '+s+(k==today?' t':'')+(k==sel?' s':'')+'" onclick="pick(\''+k+'\')">'+d+(v&&s!='x'&&s!='b'?'<small>'+score(v)+'/4</small>':'')+'</button>'}
+ h+='</div><div class="leg"><span><i style="background:var(--ok)"></i>4/4</span><span><i style="background:var(--am)"></i>1–3</span><span><i style="background:var(--bad)"></i>fallo</span><span><i style="background:var(--ac)"></i>no contab.</span><span><i style="background:var(--vi)"></i>día libre</span></div></div>';
+ h+='<div class="box"><b>'+lab(sel)+'</b><div class="mut" style="margin:4px 0">Cupo mensual: quedan <b>'+Math.max(0,S.cfg.mq-qm)+'</b> de '+S.cfg.mq+' · Cupo anual: quedan <b>'+Math.max(0,S.cfg.aq-qy)+'</b> de '+S.cfg.aq+'</div>';
+ h+='<button class="btn" style="background:var(--ac)" onclick="tx()">'+(S.x[sel]?'Volver a contabilizar este día':'Marcar como no contabilizado')+'</button><button class="btn g" onclick="tab=0;render()">Registrar / editar este día</button></div>';
+ h+='<div class="box mut">Racha de 5 días perfectos (4/4) = 2 días siguientes libres, sin gastar cupo. Los días no registrados del pasado cuentan como fallo.</div>';
+ return h}
+function vPre(c){
+ let h='<div class="box"><h2>Camino a los 30 días</h2><div class="big">'+c.clean+'<span class="mut" style="font-size:22px">/30</span></div><div class="bar"><i style="width:'+(c.clean/30*100)+'%"></i></div><div class="mut">30 días seguidos sin fallar desbloquean $50 USD. Racha de 5 actual: '+c.cyc+'/5.</div></div>';
+ h+='<div class="box mut">💡 Este dinero no es para gasto personal: es el <b>Fondo de reinversión para el proyecto Soy</b>. Se usa para hacerlo más grande y efectivo.</div>';
+ if(!c.rewards.length)h+='<div class="box mut">Aún no hay premios desbloqueados. ¡Vamos por el primero!</div>';
+ c.rewards.slice().reverse().forEach(k=>{h+='<div class="box rw"><b>🏆 $50 USD — Fondo de reinversión para el proyecto Soy</b><div class="mut">Desbloqueado el '+lab(k)+'</div><label style="margin-top:10px">¿Cómo lo reinviertes en Soy?<textarea oninput="note(\''+k+'\',this.value)" placeholder="Ej.: dominio web, mejoras de la app, recursos para el plan…">'+(S.r[k]||'').replace(/</g,'&lt;')+'</textarea></label></div>'});
+ if(c.rewards.length)h+='<div class="box"><b>Total desbloqueado: $'+c.rewards.length*50+' USD</b></div>';
+ return h}
+function vSet(){
+ const f=(l,k,u)=>'<label>'+l+'<input type="number" inputmode="decimal" min="0" value="'+S.cfg[k]+'" oninput="cfg(\''+k+'\',this.value,1)"></label>';
+ return '<div class="box"><h2>Ajustes</h2>'+f('Horas de sueño (más de…)','h')+f('Carbohidratos máximos al día (g)','c')+f('Minutos de libertad (mínimo)','m')+'<label>Mi plan de ejercicio<input type="text" value="'+S.cfg.plan.replace(/"/g,'&quot;')+'" oninput="cfg(\'plan\',this.value)"></label>'+f('Cupo mensual de días no contabilizados','mq')+f('Cupo anual de días no contabilizados','aq')+'<div class="mut">Todo se guarda automáticamente en este dispositivo.</div></div>'}
+function render(){
+ const c=calc();
+ document.getElementById('sub').textContent='Racha: '+c.clean+'/30 · Prom. '+c.avg.toFixed(1)+'/4';
+ const V=[vHoy,vCal,vPre,vSet];
+ for(let i=0;i<4;i++){const e=document.getElementById('t'+i);e.className=i==tab?'on':'';if(i==tab){const a=document.activeElement;if(!(a&&e.contains(a)&&a.tagName=='INPUT'||a&&a.tagName=='TEXTAREA'))e.innerHTML=V[i](c)}}
+ document.querySelectorAll('.tabs button').forEach(b=>b.className=+b.dataset.t==tab?'on':'');
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>setTab(+b.dataset.t));
+render();
+</script></body></html>
